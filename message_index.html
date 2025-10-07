@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Profiles</title>
+    <link rel="stylesheet" href="message_styles.css">
+</head>
+<body>
+    <h1>University Profiles</h1>
+    <div class="profiles-container">
+        <h2 class="message">Message By:</h2>
+        <div class="profiles">
+            <div class="profile" onclick="viewProfile('pvc')">
+                <img src="img-1.jpg" alt="PVC">
+                <h2>Dr. Jan Muhammad Mari</h2>
+                <h4>SAU Sub Campus, Umerkot</h4>
+                <p>Pro Vice Chancellor</p>
+            </div>
+            <div class="profile" onclick="viewProfile('director')">
+                <img src="img-2.jpg" alt="Director">
+                <h2>Sir Nazeer</h2>
+                <h4>SAU Sub Campus, Umerkot</h4>
+                <p>Coordinator</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-detail" id="profile-detail" style="display: none;">
+        <img id="profile-pic" src="" alt="Profile Picture">
+        <h2 id="profile-name"></h2>
+        <h4 id="profile-campus"></h4>
+        <p id="profile-occupation"></p>
+        <h3>Message</h3>
+        <p id="profile-message"></p>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        function viewProfile(profile) {
+            const profiles = {
+                pvc: {
+                    name: "Dr. Jan Muhammad Mari",
+                    campus: "SAU Sub Campus, Umerkot",
+                    occupation: "Pro Vice Chancellor",
+                    message: "Welcome to our university. We are committed to excellence in education.",
+                    img: "pvc.jpg"
+                },
+                director: {
+                    name: "Sir Nazeer",
+                    campus: "SAU Sub Campus, Umerkot",
+                    occupation: "Coordinator",
+                    message: "Our university fosters a culture of innovation and research.",
+                    img: "director.jpg"
+                }
+            };
+
+            const profileData = profiles[profile];
+            document.getElementById('profile-pic').src = profileData.img;
+            document.getElementById('profile-name').innerText = profileData.name;
+            document.getElementById('profile-campus').innerText = profileData.campus;
+            document.getElementById('profile-occupation').innerText = profileData.occupation;
+            document.getElementById('profile-message').innerText = profileData.message;
+
+            document.querySelector('.profiles-container').style.display = 'none';
+            document.getElementById('profile-detail').style.display = 'block';
+        }
+
+        function goBack() {
+            document.querySelector('.profiles-container').style.display = 'block';
+            document.getElementById('profile-detail').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
